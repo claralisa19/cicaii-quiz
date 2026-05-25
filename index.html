@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cicai Quiz - English Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-emoji" style="top: 8%;  left: 8%;">✨</div>
+    <div class="bg-emoji" style="top: 18%; right: 12%;">📝</div>
+    <div class="bg-emoji" style="top: 72%; left: 13%;">🎈</div>
+    <div class="bg-emoji" style="top: 68%; right: 10%;">🌟</div>
+
+    <div class="quiz-container">
+
+        <div id="page-welcome" class="page">
+            <div class="kotak-putih-spesial">
+                <h1 class="logo-kuis">✨ Cicai Quiz ✨</h1>
+            </div>
+            <div class="emoji-row">
+                <span>🎮</span><span>🎈</span><span>🌟</span>
+            </div>
+            <div class="kotak-putih-spesial">
+                <p class="sub-title">Welcome to Cicai Quiz!<br>Test your English skills here.</p>
+            </div>
+            <button class="btn-main" onclick="showPage('page-mode')">Choose Game Mode ➔</button>
+
+            <p style="text-align: center; margin-top: 25px; margin-bottom: 5px; font-family: 'Quicksand', sans-serif; font-size: 13px; color: #7f8c8d;">
+                Created by: <span style="font-weight: 700; color: #2c3e50;">Clara Lisa Oktaviani S.</span>
+            </p>
+        </div>
+
+        <div id="page-mode" class="page" style="display:none;">
+            <div class="kotak-putih-spesial">
+                <h2 class="section-title">Select a Mode</h2>
+                <p class="sub-title" style="font-size:14px;">Which challenge do you want to take?</p>
+            </div>
+            <div class="mode-grid">
+                <div class="mode-card" onclick="selectMode('mc')">
+                    <div class="mode-icon">🎯</div>
+                    <h3>Multiple Choice</h3>
+                    <p>Pick the correct answer from 4 options. Fast, fun, and competitive!</p>
+                    <span class="mode-tag mc-tag">Multiple Choice</span>
+                </div>
+                <div class="mode-card" onclick="selectMode('essay')">
+                    <div class="mode-icon">✍️</div>
+                    <h3>Quiz (Essay)</h3>
+                    <p>Type your own answer. Show off what you truly know!</p>
+                    <span class="mode-tag essay-tag">Open Answer</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-nickname" class="page" style="display:none;">
+            <button class="btn-back" onclick="showPage('page-mode')">← Back</button>
+            <div class="mode-banner" id="mode-banner">🎯 Multiple Choice Mode</div>
+            <h2 class="section-title">Enter Your Nickname</h2>
+            <p class="instruction">Enter your name or initials below:</p>
+            <input type="text" id="input-name" placeholder="Type your name here..." autocomplete="off" maxlength="20">
+            <p id="name-warning" style="color:#e74c3c;font-size:13px;display:none;margin:4px 0;">Name cannot be empty!</p>
+            <button class="btn-main" onclick="startCountdown()">Next ➔</button>
+        </div>
+
+        <div id="page-countdown" class="page" style="display:none;">
+            <div id="countdown-number">3</div>
+            <p class="get-ready-text">Get Ready...</p>
+        </div>
+
+        <div id="page-mc" class="page" style="display:none;">
+            <div class="quiz-top-bar">
+                <h2 id="mc-hello" class="hello-text">Hi, Player!</h2>
+                <div class="q-counter" id="mc-counter">Question 1/10</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="mc-progress"></div>
+            </div>
+            <div class="timer-box">
+                <span id="mc-timer-text">⏱ Time Left: 20s</span>
+            </div>
+            <div class="quiz-body">
+                <h3 id="mc-question">Loading question...</h3>
+                <div class="options-grid">
+                    <button class="btn-option" onclick="selectAnswer(0)" id="opt0"></button>
+                    <button class="btn-option" onclick="selectAnswer(1)" id="opt1"></button>
+                    <button class="btn-option" onclick="selectAnswer(2)" id="opt2"></button>
+                    <button class="btn-option" onclick="selectAnswer(3)" id="opt3"></button>
+                </div>
+            </div>
+            <button id="btn-next-mc" class="btn-next" onclick="nextMC()" style="display:none;">Next Question ➔</button>
+        </div>
+
+        <div id="page-essay" class="page" style="display:none;">
+            <div class="quiz-top-bar">
+                <h2 id="essay-hello" class="hello-text">Hi, Player!</h2>
+                <div class="q-counter" id="essay-counter">Question 1/10</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="essay-progress"></div>
+            </div>
+            <div class="timer-box">
+                <span id="essay-timer-text">⏱ Time Left: 25s</span>
+            </div>
+            <div class="quiz-body">
+                <h3 id="essay-question">Loading question...</h3>
+                <div class="essay-input-area">
+                    <input type="text" id="essay-answer" placeholder="Type your answer here..." autocomplete="off"
+                           onkeydown="if(event.key==='Enter') submitEssay()">
+                    <button class="btn-check" onclick="submitEssay()">Check ✓</button>
+                </div>
+                <div id="essay-feedback" class="feedback-box" style="display:none;"></div>
+            </div>
+            <button id="btn-next-essay" class="btn-next" onclick="nextEssay()" style="display:none;">Next Question ➔</button>
+        </div>
+
+        <div id="page-result" class="page" style="display:none;">
+            <div class="kotak-putih-spesial" style="margin-bottom:10px;">
+                <h1 class="logo-kuis" style="font-size:22px;margin:5px 0;">✨ Quiz Finished 🎮</h1>
+            </div>
+            <div id="result-emoji" style="font-size:48px;margin-bottom:6px;"></div>
+            <p id="result-message" style="margin:0 0 10px;font-size:14px;padding:0 8px;text-align:center;"></p>
+            <div class="score-box">
+                <p style="margin:2px 0;"><span id="result-name">Player</span>, your final score:</p>
+                <h2 style="margin:5px 0;font-size:22px;">Score: <span id="result-score">0</span> / 100</h2>
+                <span id="result-mode-badge" class="mode-tag" style="display:inline-block;margin-top:4px;"></span>
+            </div>
+            <div class="leaderboard-wrapper">
+                <h4 class="lb-title" id="lb-title">🏆 Leaderboard</h4>
+                <div id="leaderboard-content">
+                    <div class="lb-loading">Loading rankings...</div>
+                </div>
+            </div>
+            <div class="emoji-row" style="margin:10px 0;">
+                <span>🎮</span><span>🎈</span><span>🌟</span><span>🎉</span>
+            </div>
+            <button class="btn-again" onclick="playAgain()">Play Again ↩</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
